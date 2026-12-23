@@ -5,6 +5,16 @@
   --font-sans: "Times New Roman", "Heiti SC", "STHeiti", "SimHei", "黑体", sans-serif;
   --font-serif: "Times New Roman", "Songti SC", "STSong", "SimSun", "宋体", serif;
   --font-mono: "Times New Roman", "Songti SC", "STSong", "SimSun", "宋体", serif;
+
+  /* Optically enlarged type scale for comfortable Songti / Times New Roman reading on desktop & mobile */
+  --text-xs: 0.875rem;      /* 14px (up from 12px) */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;     /* 15px (up from 14px) */
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;   /* 17px (up from 16px) */
+  --text-base--line-height: 1.7;
+  --text-lg: 1.1875rem;     /* 19px (up from 18px) */
+  --text-lg--line-height: 1.5;
 }
 
 @layer base {
@@ -13,11 +23,13 @@
     background-color: #f6f4ef;
     color: #1a1c1b;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   button:not(:disabled),
   a[href] {
     cursor: pointer;
+    touch-action: manipulation;
   }
 
   h1,
@@ -27,11 +39,11 @@
     text-wrap: balance;
   }
 
-  /* Refined sharp-edged academic range slider */
+  /* Refined sharp-edged academic range slider with touch-friendly thumb */
   input[type="range"].lab-slider {
     -webkit-appearance: none;
     appearance: none;
-    height: 2px;
+    height: 3px;
     background: #c8c3b8;
     outline: none;
   }
@@ -39,8 +51,8 @@
   input[type="range"].lab-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 12px;
-    height: 16px;
+    width: 16px;
+    height: 22px;
     background: #0e4d45;
     border: 1px solid #09352f;
     border-radius: 0;
@@ -48,12 +60,23 @@
   }
 
   input[type="range"].lab-slider::-moz-range-thumb {
-    width: 12px;
-    height: 16px;
+    width: 16px;
+    height: 22px;
     background: #0e4d45;
     border: 1px solid #09352f;
     border-radius: 0;
     cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      width: 22px;
+      height: 28px;
+    }
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 22px;
+      height: 28px;
+    }
   }
 }
 

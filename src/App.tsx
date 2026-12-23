@@ -144,8 +144,8 @@ export default function App() {
         )}
       </div>
 
-      <footer className="no-print border-t border-[#C9C3B6] bg-white mt-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-serif text-[#5A5E5C]">
+      <footer className="no-print border-t border-[#C9C3B6] bg-white mt-12 sm:mt-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-serif text-[#5A5E5C] text-center sm:text-left leading-[1.65]">
           <span>
             东莞理工学院生命健康技术学院 · 面向东莞食品企业产品的《食品化学实验》虚拟仿真教学平台
           </span>
